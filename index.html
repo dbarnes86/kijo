@@ -1,160 +1,283 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>kijo.io</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kijo OÜ</title>
+<meta name="description" content="Kijo is an independent game development studio and consulting company. We build original games and advise companies in the games and technology industries." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    :root {
-      --cream: #f5f0e8;
-      --ink: #1a1a18;
-      --mid: #6b6760;
-      --accent: #c8452a;
-    }
+:root {
+  --cream: #f5f0e8;
+  --ink: #1a1a18;
+  --mid: #6b6760;
+  --accent: #c8452a;
+}
 
-    html, body {
-      height: 100%;
-      background: var(--cream);
-      color: var(--ink);
-    }
+html, body {
+  height: 100%;
+  background: var(--cream);
+  color: var(--ink);
+}
 
-    body {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      padding: 2rem;
-      font-family: 'Courier Prime', monospace;
-    }
+body {
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  font-family: 'Courier Prime', monospace;
+}
 
-    /* Subtle grain overlay */
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-    }
+/* Subtle grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 520px;
-      width: 100%;
-      opacity: 0;
-      animation: fadeUp 1s ease 0.2s forwards;
-    }
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 580px;
+  margin: 0 auto;
+  opacity: 0;
+  animation: fadeUp 1s ease 0.2s forwards;
+}
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(18px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
 
-    .domain {
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--mid);
-      margin-bottom: 2.5rem;
-    }
+/* ── Header ── */
+.domain {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 3rem;
+}
 
-    .rule {
-      width: 2rem;
-      height: 1px;
-      background: var(--accent);
-      display: inline-block;
-      vertical-align: middle;
-      margin-right: 0.75rem;
-    }
+.rule {
+  width: 2rem;
+  height: 1px;
+  background: var(--accent);
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 0.75rem;
+}
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(2.8rem, 7vw, 4.2rem);
-      font-weight: 700;
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5rem;
-    }
+/* ── Hero ── */
+.hero {
+  margin-bottom: 3.5rem;
+}
 
-    .subtitle {
-      font-size: 0.9rem;
-      color: var(--mid);
-      line-height: 1.7;
-      margin-bottom: 0.5rem;
-    }
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 8vw, 4.8rem);
+  font-weight: 700;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
 
-    .tagline {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      color: var(--ink);
-      margin-bottom: 3rem;
-      line-height: 1.6;
-    }
+.tagline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.6;
+  max-width: 440px;
+}
 
-    .divider {
-      width: 100%;
-      height: 1px;
-      background: linear-gradient(to right, var(--ink), transparent);
-      margin-bottom: 2.5rem;
-      opacity: 0.15;
-    }
+/* ── Divider ── */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, var(--ink), transparent);
+  margin: 3rem 0;
+  opacity: 0.15;
+}
 
-    .cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      text-decoration: none;
-      color: var(--ink);
-      font-family: 'Courier Prime', monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      border-bottom: 1px solid var(--accent);
-      padding-bottom: 2px;
-      transition: color 0.2s, gap 0.2s;
-    }
+/* ── What we do ── */
+.section-label {
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mid);
+  margin-bottom: 1.5rem;
+}
 
-    .cta:hover {
-      color: var(--accent);
-      gap: 1rem;
-    }
+.activities {
+  display: grid;
+  gap: 2rem;
+  margin-bottom: 0;
+}
 
-    .arrow {
-      font-size: 1rem;
-      transition: transform 0.2s;
-    }
+.activity {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0 1rem;
+  align-items: start;
+}
 
-    .cta:hover .arrow {
-      transform: translateX(3px);
-    }
+.activity-marker {
+  width: 1px;
+  height: 100%;
+  background: var(--accent);
+  margin-top: 0.35rem;
+  opacity: 0.6;
+  justify-self: center;
+}
 
-    .footer {
-      margin-top: 4rem;
-      font-size: 0.7rem;
-      color: var(--mid);
-      opacity: 0.5;
-      letter-spacing: 0.05em;
-    }
-  </style>
+.activity-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.activity-body {
+  font-size: 0.88rem;
+  color: var(--mid);
+  line-height: 1.75;
+}
+
+/* ── Contact ── */
+.contact-block {
+  margin-top: 3.5rem;
+}
+
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: 'Courier Prime', monospace;
+  font-size: 0.8rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  transition: color 0.2s, gap 0.2s;
+}
+
+.contact-link:hover {
+  color: var(--accent);
+  gap: 1rem;
+}
+
+.arrow {
+  font-size: 1rem;
+  transition: transform 0.2s;
+}
+
+.contact-link:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* ── Footer ── */
+.footer {
+  margin-top: 5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-left {
+  font-size: 0.7rem;
+  color: var(--mid);
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+  line-height: 1.6;
+}
+
+.footer-reg {
+  font-size: 0.65rem;
+  color: var(--mid);
+  opacity: 0.4;
+  letter-spacing: 0.03em;
+  text-align: right;
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  body { padding: 3rem 1.5rem; }
+  .footer { flex-direction: column; align-items: flex-start; }
+  .footer-reg { text-align: left; }
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="domain"><span class="rule"></span>kijo.io</div>
-    <h1>Dan<br>Barnes.</h1>
-    <p class="subtitle">You've found the short URL.</p>
-    <p class="tagline">"The good stuff is one click away —<br>it usually is."</p>
-    <div class="divider"></div>
-    <a href="https://danbarnes.com" class="cta">
-      danbarnes.com <span class="arrow">→</span>
-    </a>
-    <p class="footer">Nothing to see here. Seriously, go.</p>
+<div class="page">
+
+  <div class="domain"><span class="rule"></span>kijo.io</div>
+
+  <div class="hero">
+    <h1>We make<br>games.</h1>
+    <p class="tagline">And we help the people who make them<br>grow into what they're capable of.</p>
   </div>
+
+  <div class="divider"></div>
+
+  <p class="section-label">What we do</p>
+
+  <div class="activities">
+
+    <div class="activity">
+      <div class="activity-marker"></div>
+      <div>
+        <p class="activity-title">Original game development</p>
+        <p class="activity-body">Kijo builds 1st party games — titles we own, design, and bring to market. Our primary creative output.</p>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-marker"></div>
+      <div>
+        <p class="activity-title">Work for hire</p>
+        <p class="activity-body">We partner with other studios and publishers on outsourced development. Games are hard to build — we help.</p>
+      </div>
+    </div>
+
+    <div class="activity">
+      <div class="activity-marker"></div>
+      <div>
+        <p class="activity-title">Advisory</p>
+        <p class="activity-body">Consulting for games and technology companies on growth, strategy, and operations. Primarily US-based clients.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-block">
+    <div class="divider"></div>
+    <a href="mailto:dan@kijo.io" class="contact-link">
+      dan@kijo.io <span class="arrow">→</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-left">
+      Kijo OÜ<br>
+      Registered in Estonia
+    </div>
+    <div class="footer-reg">
+      &copy; 2026 Kijo OÜ
+    </div>
+  </div>
+
+</div>
 </body>
 </html>
